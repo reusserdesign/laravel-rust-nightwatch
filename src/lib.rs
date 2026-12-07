@@ -23,6 +23,7 @@ pub use self::api::{
     Sample, dont_sample, ignore, notify, pause, paused, record_notification, record_queued_job, report, resume, sample,
     sampling,
 };
+pub use self::commands::{AgentCommand, DeployCommand, StatusCommand};
 pub use self::config::{Config, Filtering, Ingest, Level, SampleRates};
 pub use self::hooks::{
     CacheEvent, Command, DEFAULT_VENDOR_CACHE_KEYS, DEFAULT_VENDOR_COMMANDS, Exception, Hooks, IngestingEvents, Mail,
