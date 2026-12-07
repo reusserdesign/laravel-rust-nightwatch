@@ -3,8 +3,12 @@
 
 pub mod address;
 mod config;
+mod core;
+mod execution;
 pub mod hashing;
 mod hooks;
+mod records;
+mod users;
 pub mod wire;
 
 pub use self::config::{Config, Filtering, Ingest, Level, SampleRates};
