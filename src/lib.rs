@@ -2,6 +2,7 @@
 //! after [laravel/nightwatch](https://github.com/laravel/nightwatch).
 
 pub mod address;
+pub mod agent;
 mod config;
 mod core;
 mod execution;
@@ -16,3 +17,7 @@ pub use self::hooks::{
     CacheEvent, Command, DEFAULT_VENDOR_CACHE_KEYS, DEFAULT_VENDOR_COMMANDS, Exception, Hooks, IngestingEvents, Mail,
     Notification, OutgoingRequest, Query, QueuedJob, Request, UserDetails,
 };
+
+/// The laravel/nightwatch release this package follows. The agent sends it in its `User-Agent`,
+/// as `NightwatchAgent/<version>`.
+pub const VERSION: &str = "1.30.7";
