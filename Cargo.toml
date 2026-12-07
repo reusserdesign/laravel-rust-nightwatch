@@ -1,0 +1,54 @@
+[package]
+name = "laravel-rust-nightwatch"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "The Laravel Nightwatch agent client for Laravel for Rust: requests, queries, jobs, commands, scheduled tasks, exceptions, logs, and more, sent through the Nightwatch agent."
+license = "MIT"
+repository = "https://github.com/reusserdesign/laravel-rust-nightwatch"
+readme = "README.md"
+keywords = ["laravel", "nightwatch", "monitoring", "observability", "apm"]
+categories = ["web-programming", "development-tools::profiling"]
+
+[lib]
+name = "laravel_nightwatch"
+path = "src/lib.rs"
+
+[features]
+default = ["database"]
+# Query records, through the database's query listener.
+database = ["laravel-rust/database"]
+# A database driver, for building the crate on its own, as `cargo publish` and docs.rs do.
+# Applications don't need it: their own driver feature applies.
+sqlite = ["database", "laravel-rust/database-sqlite"]
+# A fake local agent and a fake Nightwatch API for tests. Enable it in dev-dependencies.
+testing = []
+
+[package.metadata.docs.rs]
+features = ["sqlite", "testing"]
+
+[dependencies]
+laravel-rust = { version = "0.2.0", default-features = false }
+bytes = "1"
+flate2 = "1"
+http = "1"
+http-body = "1"
+jiff = "1"
+regex = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["registry", "std"] }
+uuid = { version = "1", features = ["v4"] }
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+laravel-rust-nightwatch = { path = ".", features = ["sqlite", "testing"] }
+laravel-rust = { version = "0.2.0", default-features = false, features = ["database-sqlite"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
