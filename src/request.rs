@@ -108,8 +108,8 @@ impl Middleware for Stages {
             ));
         }
         if let Some(users) = &self.core.users {
-            let (parts, body) = request.into_http().into_parts();
-            let loading = users.auth(&parts).await;
+            let (mut parts, body) = request.into_http().into_parts();
+            let loading = users.auth(&mut parts).await;
             request = Request::from_http(http::Request::from_parts(parts, body));
             if let Some(loading) = loading {
                 execution.state().paused += 1;

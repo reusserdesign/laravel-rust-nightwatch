@@ -7,6 +7,7 @@ use std::sync::Arc;
 
 use http::request::Parts;
 use laravel::auth::{Auth, Authenticatable};
+use laravel::axum::extract::FromRequestParts as _;
 
 use crate::hooks::UserDetails;
 
@@ -15,7 +16,7 @@ pub(crate) type BoxFuture<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
 /// The application's users, without their type.
 pub(crate) trait Users: Send + Sync {
     /// The request's authentication, which loads the user when asked.
-    fn auth<'a>(&'a self, parts: &'a Parts) -> BoxFuture<'a, Option<Box<dyn LoadUser>>>;
+    fn auth<'a>(&'a self, parts: &'a mut Parts) -> BoxFuture<'a, Option<Box<dyn LoadUser>>>;
 }
 
 /// A request's authentication, without the user's type.
@@ -43,9 +44,9 @@ where
     U: Authenticatable,
     F: Fn(&U) -> UserDetails + Send + Sync + 'static,
 {
-    fn auth<'a>(&'a self, parts: &'a Parts) -> BoxFuture<'a, Option<Box<dyn LoadUser>>> {
+    fn auth<'a>(&'a self, parts: &'a mut Parts) -> BoxFuture<'a, Option<Box<dyn LoadUser>>> {
         Box::pin(async move {
-            let auth = Auth::<U>::of(parts).await.ok()?;
+            let auth = Auth::<U>::from_request_parts(parts, &()).await.ok()?;
             Some(Box::new(Loading {
                 auth,
                 details: Arc::clone(&self.details),

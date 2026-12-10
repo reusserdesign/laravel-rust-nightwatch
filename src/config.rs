@@ -322,9 +322,7 @@ mod tests {
     use super::*;
 
     fn env(vars: &[(&str, &str)]) -> Env {
-        let mut env = Env::default();
-        env.set(vars.iter().map(|(k, v)| ((*k).to_owned(), (*v).to_owned())).collect());
-        env
+        vars.iter().copied().collect()
     }
 
     #[test]
