@@ -6,7 +6,7 @@ The [Laravel Nightwatch](https://nightwatch.laravel.com) agent client for [Larav
 
 ```toml
 [dependencies]
-laravel-rust-nightwatch = "0.1"
+laravel-rust-nightwatch = "0.2"
 ```
 
 The crate imports as `laravel_nightwatch`. It needs `laravel-rust` 0.2 and Rust 1.99. Its default `database` feature records queries; an application without a database turns it off with `default-features = false`.
