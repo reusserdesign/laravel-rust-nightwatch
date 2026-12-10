@@ -1,6 +1,6 @@
 [package]
 name = "laravel-rust-nightwatch"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.99"
 description = "The Laravel Nightwatch agent client for Laravel for Rust: requests, queries, jobs, commands, scheduled tasks, exceptions, logs, and more, sent through the Nightwatch agent."
