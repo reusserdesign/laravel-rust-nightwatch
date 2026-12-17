@@ -9,7 +9,7 @@ The [Laravel Nightwatch](https://nightwatch.laravel.com) agent client for [Larav
 laravel-rust-nightwatch = "0.3"
 ```
 
-The crate imports as `laravel_nightwatch`. It needs `laravel-rust` 0.3 and Rust 1.99. Its default `database` feature records queries; an application without a database turns it off with `default-features = false`.
+The crate imports as `laravel_nightwatch`. It needs `laravel-rust` 0.4 and Rust 1.99. Its default `database` feature records queries; an application without a database turns it off with `default-features = false`.
 
 Register the service provider in `src/app.rs`:
 

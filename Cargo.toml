@@ -28,7 +28,7 @@ testing = []
 features = ["sqlite", "testing"]
 
 [dependencies]
-laravel-rust = { version = "0.3.0", default-features = false }
+laravel-rust = { version = "0.4", default-features = false }
 bytes = "1"
 flate2 = "1"
 http = "1"
@@ -50,5 +50,5 @@ libc = "0.2"
 
 [dev-dependencies]
 laravel-rust-nightwatch = { path = ".", features = ["sqlite", "testing"] }
-laravel-rust = { version = "0.3.0", default-features = false, features = ["database-sqlite"] }
+laravel-rust = { version = "0.4", default-features = false, features = ["database-sqlite"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
